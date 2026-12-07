@@ -1,0 +1,6 @@
+**/node_modules
+**/.venv
+**/*.db
+frontend/dist
+.env
+.git

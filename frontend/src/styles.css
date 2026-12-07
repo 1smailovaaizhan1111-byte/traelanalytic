@@ -1,0 +1,100 @@
+:root {
+  --bg: #faf9f5;
+  --panel: #ffffff;
+  --fg: #1f1e1b;
+  --muted: #6b6a64;
+  --line: #e6e3da;
+  --grid: #eeece5;
+  --axis: #c9c6bc;
+  --bad: #c2412d;
+  --warn: #a8660b;
+  --ok: #2e8b57;
+  --c0: #3e6fd8;
+  --c1: #1f9d6b;
+  --c2: #d9822b;
+  --radius: 10px;
+  --serif: "Tiempos Headline", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1b19; --panel: #262522; --fg: #ecebe6; --muted: #a3a199; --line: #3a3934;
+    --grid: #32312c; --axis: #57554e; --bad: #f07a63; --warn: #e3a64b; --c0: #7ea2f0; --c1: #4cc495; --c2: #efa35d;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+
+.fa { max-width: 1200px; margin: 0 auto; padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 24px; }
+.fa-stack { display: flex; flex-direction: column; gap: 24px; transition: opacity .2s; }
+.fa-loading { opacity: .55; }
+.fa-badge { display: inline-block; font-size: 12px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--warn); color: var(--warn); margin-bottom: 8px; }
+.fa-title { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.2; margin: 0; }
+.fa-lead { margin: 8px 0 0; max-width: 780px; line-height: 1.55; }
+.fa-period { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+.fa-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.fa-muted { color: var(--muted); }
+.fa-error { color: var(--bad); border-color: var(--bad); }
+
+.fa-filters { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; padding: 14px 16px; }
+.fa-filters label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.fa-filters input, .fa-filters select { padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); min-width: 140px; max-width: 280px; }
+.fa-presets { display: flex; gap: 6px; flex-wrap: wrap; }
+.fa-presets button, .fa-toggle button { padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: transparent; cursor: pointer; }
+.fa-presets button:hover, .fa-toggle button:hover { border-color: var(--axis); }
+.fa-link { background: none; border: none; color: var(--c0); cursor: pointer; padding: 6px 0; }
+
+.fa-group { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; }
+.fa-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.fa-k { font-size: 13px; color: var(--muted); }
+.fa-v { font-family: var(--serif); font-size: 30px; font-variant-numeric: tabular-nums; margin-top: 4px; white-space: nowrap; }
+.fa-s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+h2.fa-h { font-size: 18px; font-weight: 500; margin: 0 0 4px; }
+.fa-sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; max-width: 760px; }
+.fa-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.fa-toggle { display: flex; gap: 0; align-self: flex-start; }
+.fa-toggle button { border-radius: 0; font-size: 13px; }
+.fa-toggle button:first-child { border-radius: 6px 0 0 6px; }
+.fa-toggle button:last-child { border-radius: 0 6px 6px 0; border-left: none; }
+.fa-toggle button.on { background: var(--fg); color: var(--panel); border-color: var(--fg); }
+
+.fa-step { display: grid; grid-template-columns: minmax(120px, 230px) 1fr 110px; gap: 12px; align-items: center; }
+.fa-track { height: 30px; }
+.fa-bar { height: 100%; border-radius: 4px; min-width: 3px; background: var(--c0); transition: width .3s; }
+.fa-num { font-variant-numeric: tabular-nums; font-weight: 500; text-align: right; }
+.fa-of { font-size: 11px; font-weight: 400; color: var(--muted); }
+.fa-gap { display: grid; grid-template-columns: minmax(120px, 230px) 1fr; gap: 12px; font-size: 13px; color: var(--muted); padding: 6px 0; font-variant-numeric: tabular-nums; }
+.fa-loss { color: var(--bad); }
+.fa-gap.worst .fa-loss { font-weight: 600; }
+.fa-tag { margin-left: 8px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--bad); color: var(--bad); white-space: nowrap; }
+
+.fa-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.fa-legend i, .fa-tip i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.fa-tip { background: var(--panel); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0,0,0,.12); border-radius: 8px; padding: 8px 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.fa-tip .t { color: var(--muted); margin-bottom: 4px; }
+
+.fa-tablewrap { overflow-x: auto; }
+.fa-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+.fa-table th, .fa-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.fa-table th:nth-child(-n+2), .fa-table td:nth-child(-n+2) { text-align: left; }
+.fa-table td:first-child { white-space: normal; min-width: 200px; }
+.fa-table th { font-weight: 500; color: var(--muted); font-size: 12px; cursor: pointer; user-select: none; }
+.fa-table th:hover { color: var(--fg); }
+.fa-table tbody tr:hover { background: var(--bg); }
+
+.fa-src { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.fa-src h3 { font-size: 15px; font-weight: 500; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+.fa-src p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.fa-src .fa-when { margin-top: 6px; font-size: 12px; }
+.fa-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--axis); flex: none; }
+.fa-dot.ok { background: var(--ok); }
+
+@media (max-width: 600px) {
+  .fa-title { font-size: 26px; }
+  .fa-step { grid-template-columns: 1fr 90px; }
+  .fa-step .fa-track { grid-column: 1 / -1; grid-row: 2; }
+  .fa-gap { grid-template-columns: 1fr; gap: 2px; }
+}
